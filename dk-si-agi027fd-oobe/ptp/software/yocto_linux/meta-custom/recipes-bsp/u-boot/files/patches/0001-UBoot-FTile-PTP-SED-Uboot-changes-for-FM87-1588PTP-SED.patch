@@ -1,20 +1,20 @@
-From 5154f960b947c52fd6b506d1bc88835494e01a08 Mon Sep 17 00:00:00 2001
+From 325136b25a80210f19d96794ff6622f61682a3e5 Mon Sep 17 00:00:00 2001
 From: Krishna Kumar S R <simmadhari.ramadass.krishna.kumar@intel.com>
-Date: Fri, 12 Jun 2026 14:53:16 +0530
+Date: Sat, 28 Nov 2026 02:23:02 +0530
 Subject: [PATCH] UBoot: FTile PTP SED : Uboot changes for FM87 1588PTP SED
  Changes to support 1588PTP SED on FM87. Contains customized Zarlink microcode
  for 1588PTP clock bring up
 
 Upstream-Status: Inappropriate [platform-specific for Agilex7 PTP SED]
 
-Signed-off-by: Krishna Kumar S R <simmadhari.ramadass.krishna.kumar@intel.com>
+Signed-off-by: Krishna Kumar S R <krishna.kumar.simmadhari.ramadass@altera.com>
 ---
  arch/arm/dts/socfpga.dtsi        |    2 +-
  configs/socfpga_agilex_defconfig |    2 +
- drivers/fpga/fpga.c              |  155 +++
+ drivers/fpga/fpga.c              |  160 +++
  drivers/fpga/zl30733.inc         | 1585 ++++++++++++++++++++++++++++++
  drivers/fpga/zl30733_26mhz.inc   | 1575 +++++++++++++++++++++++++++++
- 5 files changed, 3318 insertions(+), 1 deletion(-)
+ 5 files changed, 3323 insertions(+), 1 deletion(-)
  create mode 100644 drivers/fpga/zl30733.inc
  create mode 100644 drivers/fpga/zl30733_26mhz.inc
 
@@ -32,17 +32,17 @@ index ff79d335ac7..d1f1ac0f67d 100644
  
  		i2c2: i2c@ffc06000 {
 diff --git a/configs/socfpga_agilex_defconfig b/configs/socfpga_agilex_defconfig
-index 1880cea25d7..bf847f8b09f 100644
+index 075d6138fe6..1d5c8ef1c78 100644
 --- a/configs/socfpga_agilex_defconfig
 +++ b/configs/socfpga_agilex_defconfig
-@@ -108,3 +108,5 @@ CONFIG_WDT=y
+@@ -107,3 +107,5 @@ CONFIG_WDT=y
  CONFIG_PANIC_HANG=y
  CONFIG_SPL_CRC32=y
  # CONFIG_TOOLS_MKEFICAPSULE is not set
 +CONFIG_BOOTARGS="earlycon panic=-1 uio_pdrv_genirq.of_id=\"generic-uio\""
 +CONFIG_FPGA_ALTERA=y
 diff --git a/drivers/fpga/fpga.c b/drivers/fpga/fpga.c
-index b4e3896d2e8..d33b533ffa5 100644
+index b4e3896d2e8..29449fc7a42 100644
 --- a/drivers/fpga/fpga.c
 +++ b/drivers/fpga/fpga.c
 @@ -10,6 +10,14 @@
@@ -60,7 +60,7 @@ index b4e3896d2e8..d33b533ffa5 100644
  
  /* Local static data */
  static int next_desc = FPGA_INVALID_DEVICE;
-@@ -231,6 +239,143 @@ static int fpga_load_event_notify(const void *buf, size_t bsize, int result)
+@@ -231,6 +239,148 @@ static int fpga_load_event_notify(const void *buf, size_t bsize, int result)
  	return 0;
  }
  
@@ -80,33 +80,38 @@ index b4e3896d2e8..d33b533ffa5 100644
 +/*function to read out ethernet speed from linux dts*/
 +static u32 get_ptp_design_info(void)
 +{
-+	void *ptr;
-+	int nodeoffset = 0;
-+	int images_noffset;
-+	char *data;
-+	size_t size;
-+	void *hdr = (char *)FIT_IMAGE_HEADER_ADDR;
-+	u32 design_info = 0;
++        int nodeoffset = 0;
++        int images_noffset;
++        const void *data = NULL;
++        void *aligned_fdt = NULL;
++        size_t size = 0;
++        void *hdr = (void *)FIT_IMAGE_HEADER_ADDR;
++        u32 design_info = 0;
 +
-+	images_noffset = fdt_path_offset(hdr, FIT_IMAGE_FDT_NODE_PATH);
-+	fit_image_get_data(hdr, images_noffset, (void*)&data, &size);
-+	if (data == 0)
-+		goto design_info_result;
++        images_noffset = fdt_path_offset(hdr, FIT_IMAGE_FDT_NODE_PATH);
++        if (images_noffset < 0 || fit_image_get_data(hdr, images_noffset, &data, &size))
++                goto design_info_result;
 +
-+	/*printf("FDT start addr from FIT image is %x", data);*/
-+	/*pointer pointing to FDT structure*/
-+	ptr = (char *)data;
-+	set_working_fdt_addr((ulong)ptr);
-+	nodeoffset = fdt_path_offset(working_fdt, FDT_HSSISS_NODE_PATH);
-+	fdt32_t *nodep = (fdt32_t *)fdt_getprop(working_fdt, nodeoffset, "speed", 0);
++        aligned_fdt = memalign(8, size);
++        if (!aligned_fdt)
++                goto design_info_result;
 +
-+	if (!nodep)
-+		goto design_info_result;
++        memcpy(aligned_fdt, data, size);
 +
-+	/*return u32 value after endianness change*/
-+	design_info =  fdt32_to_cpu(*(nodep));
++        nodeoffset = fdt_path_offset(aligned_fdt, FDT_HSSISS_NODE_PATH);
++        if (nodeoffset < 0)
++                goto cleanup;
++
++        fdt32_t *nodep = (fdt32_t *)fdt_getprop(aligned_fdt, nodeoffset, "speed", NULL);
++        if (!nodep)
++                goto cleanup;
++
++        design_info = fdt32_to_cpu(*nodep);
++
++cleanup:
++        free(aligned_fdt);
 +design_info_result:
-+	return design_info;
++        return design_info;
 +}
 +
 +// Intel Agilex FM87 board support for 1588/PTP
@@ -204,7 +209,7 @@ index b4e3896d2e8..d33b533ffa5 100644
  /*
   * Generic multiplexing code
   */
-@@ -254,6 +399,16 @@ int fpga_load(int devnum, const void *buf, size_t bsize, bitstream_type bstype,
+@@ -254,6 +404,16 @@ int fpga_load(int devnum, const void *buf, size_t bsize, bitstream_type bstype,
  		case fpga_altera:
  #if defined(CONFIG_FPGA_ALTERA)
  			ret_val = altera_load(desc->devdesc, buf, bsize);
