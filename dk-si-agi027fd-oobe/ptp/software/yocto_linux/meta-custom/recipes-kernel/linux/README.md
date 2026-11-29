@@ -43,7 +43,7 @@ For this design, the bbappend uses the public Ethernet SED branch (see `linux-so
 ```
 $ git clone https://github.com/altera-fpga/linux-socfpga.git
 $ cd linux-socfpga
-$ git checkout socfpga-6.18.37-lts-ethernet-sed
+$ git checkout SED-Agilex5-ALL-Q26.3-Rel-1.1
 ```
 
 Do your source code changes.
