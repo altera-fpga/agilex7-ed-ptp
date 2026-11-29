@@ -61,4 +61,4 @@ DTBs land under:
 build/tmp/deploy/images/agilex7/
 ```
 
-The FIT (`kernel_fm87.itb`) embeds the DTB selected by `FPGA_LINUX_DTB_FILE` for the current `PTP_DESIGN`.
+The FIT (`kernel_sed.itb`) embeds the DTB selected by `FPGA_LINUX_DTB_FILE` for the current `PTP_DESIGN`.

@@ -73,11 +73,11 @@ $ bitbake -c build linux-socfpga-lts
 ## List of Linux binaries
 ```
 build/tmp/deploy/images/agilex7/Image
-build/tmp/deploy/images/agilex7/kernel_fm87.itb
+build/tmp/deploy/images/agilex7/kernel_sed.itb
 build/tmp/deploy/images/agilex7/kernel_sed.itb
 build/tmp/deploy/images/agilex7/socfpga_agilex_socdk.dtb
 build/tmp/deploy/images/agilex7/socfpga_fm87_ftile_*_mcq_ptp*.dtb
 
 build/tmp/work/agilex7-poky-linux/linux-socfpga-lts/<Linux version>/deploy-linux-socfpga-lts/Image
-build/tmp/work/agilex7-poky-linux/linux-socfpga-lts/<Linux version>/deploy-linux-socfpga-lts/kernel_fm87.itb
+build/tmp/work/agilex7-poky-linux/linux-socfpga-lts/<Linux version>/deploy-linux-socfpga-lts/kernel_sed.itb
 ```
