@@ -22,14 +22,14 @@ The Agilex™ 7 IEEE 1588 PTP Multi-Channel QoS System Example Design demonstrat
 - **Title**: Design and Build Readme  
   **URL**: [README.md](./README.md)
 - **Title**: Hardware Build (synth)  
-  **URL**: [synth/README.md](./synth/README.md)
+  **URL**: [README.md](./synth/README.md)
 - **Title**: Software / Yocto Build Readme  
-  **URL**: [software/yocto_linux/README.md](./software/yocto_linux/README.md)
+  **URL**: [README.md](./software/yocto_linux/README.md)
 
 ## Dependency
 
 - Altera Quartus Prime Pro (see Project Details for the supported version)
-- Software / Yocto: [software/yocto_linux/README.md](software/yocto_linux/README.md)
+- Software / Yocto: [README.md](software/yocto_linux/README.md)
 
 ## Directory structure
 
@@ -99,11 +99,11 @@ make dk-si-agi027fd-oobe-baseline-ptp-install-core-rbf PTP_DESIGN=100G
 ```
 
 Yocto RBF/DTB names, `PTP_DESIGN`, and kas details:
-[software/yocto_linux/README.md](software/yocto_linux/README.md).
+[README.md](software/yocto_linux/README.md).
 
 ## Building the Hardware only
 
-See [synth/README.md](./synth/README.md).
+See [README.md](./synth/README.md).
 
 ## Programming files (SOF + FSBL)
 
@@ -142,4 +142,4 @@ packages the WIC as `install/binaries/software/yocto_linux_sd/sdimage.tar.gz`.
 ## Software
 
 Yocto / KAS, RBF/DTB names, `build.sh`, binaries:  
-**[software/yocto_linux/README.md](software/yocto_linux/README.md)**.
+**[README.md](software/yocto_linux/README.md)**.
