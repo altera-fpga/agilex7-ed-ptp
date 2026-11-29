@@ -116,4 +116,4 @@ The SD build also packages the WIC image as
 
 For the detailed Yocto configuration, host dependencies, design-to-RBF mapping,
 QSPI image generation, and additional build options, see
-[`yocto_linux/README.md`](yocto_linux/README.md).
+[`Yocto build README.md`](yocto_linux/README.md).
