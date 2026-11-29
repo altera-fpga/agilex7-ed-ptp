@@ -6,7 +6,7 @@ local_conf_header:
     PREFERRED_PROVIDER_virtual/kernel = "linux-socfpga-lts"
     PREFERRED_VERSION_linux-socfpga-lts = "6.18.37%"
     KBRANCH = "socfpga-6.18.37-lts-ethernet-sed"
-    LINUX_SRCREV = "SED-Agilex5-ALL-Q26.3-Rel-1.1"
+    LINUX_SRCREV = "SED-Agilex7-ALL-Q26.3-Rel-1.1"
     PREFERRED_PROVIDER_virtual/bootloader = "u-boot-socfpga"
     PREFERRED_VERSION_u-boot-socfpga = "v2026.07%"
     UBOOT_REPO = "git://github.com/altera-fpga/u-boot-socfpga.git"
