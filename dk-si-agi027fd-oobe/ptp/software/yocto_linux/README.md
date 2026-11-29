@@ -2,7 +2,7 @@
 
 Yocto / KAS BSP for the Agilex™ 7 PTP Multi-Channel QoS SEDs (`MACHINE=agilex7`).
 Select a rate variant with **`PTP_DESIGN`** (see `meta-custom/conf/ptp-solution.inc`).
-Hardware compile (`src` / `synth`): [../../README.md](../../README.md).
+Hardware compile (`src` / `synth`): [README.md](../../README.md).
 
 The base layer is `meta-altera-fpga` / `meta-altera-bsp`. Configure and build with KAS and BitBake.
 
@@ -147,7 +147,7 @@ make dk-si-agi027fd-oobe-baseline-ptp-software-yocto_linux_sd-build-sw PTP_DESIG
 
 For a standalone Yocto build, first build hardware and copy its **core** RBF into `meta-custom/recipes-fpga/fpga-bitstream/files/` using the **exact** name below.
 
-**DTB:** no manual copy. The kernel recipe builds `socfpga_fm87_*.dtb` from linux-socfpga `arch/arm64/boot/dts/intel/*.dts` using `PTP_DESIGN` / `FPGA_LINUX_DTB_FILE`. See `meta-custom/recipes-kernel/linux/device-tree/README.md`.
+**DTB:** The kernel recipe builds `socfpga_fm87_*.dtb` from linux-socfpga `arch/arm64/boot/dts/intel/*.dts` using `PTP_DESIGN` / `FPGA_LINUX_DTB_FILE`. See `meta-custom/recipes-kernel/linux/device-tree/README.md`.
 
 | Hardware `CONFIG` (`synth/`) | `PTP_DESIGN` | Core RBF filename under `fpga-bitstream/files/` |
 |------------------------------|--------------|--------------------------------------------------|
@@ -167,7 +167,7 @@ cp output_files/agilex7_dk_si_agi027fc_gsrd_ghrd_PTP_2P100G_MCQ.core.rbf \
   software/yocto_linux/meta-custom/recipes-fpga/fpga-bitstream/files/agilex7_dk_si_agi027fc_gsrd_ghrd_PTP_2P100G_MCQ.core.rbf
 ```
 
-Do **not** hard-code `FPGA_RBF_FILE` in `kas.yml` per rate. Use `PTP_DESIGN` / `./build.sh`; `ptp-solution.inc` sets `FPGA_RBF_FILE`, `FPGA_LINUX_DTB_FILE`, and `SOLUTION`.
+Use `PTP_DESIGN` / `./build.sh`; `ptp-solution.inc` sets `FPGA_RBF_FILE`, `FPGA_LINUX_DTB_FILE`, and `SOLUTION`.
 
 **Single-rate build:** the selected RBF is deployed as `${FPGA_RBF_FILE}` (with a `top.core.rbf` symlink for FIT compatibility) and included in the kernel FIT as `ghrd.core.rbf`. The matching DTB is built from the kernel and included in `kernel_sed.itb`.
 
@@ -342,37 +342,6 @@ $ bitbake -c build arm-trusted-firmware
 ```bash
 $ bitbake -c build device-tree
 ```
-
-### eSDK build
-
-The extensible SDK (eSDK) provides a cross-development toolchain and libraries tailored to the contents of a specific image.
-
-**Prerequisites**
-
-Before building the eSDK, modify `kas.yml` to add the following configurations under `local_conf_header`:
-
-```yaml
-  yocto-config: |
-    CONF_VERSION = "2"
-
-  llvm-provider: |
-    PREFERRED_PROVIDER_llvm-native = "clang-native"
-    PROVIDES:pn-clang-native = "llvm-native"
-```
-
-**Build eSDK**
-
-After modifying `kas.yml`, build the extensible SDK:
-
-```bash
-# Set bitbake build environment
-$ kas shell kas.yml
-
-# Build eSDK for console-image-minimal and gsrd-console-image
-$ bitbake console-image-minimal gsrd-console-image -c populate_sdk_ext
-```
-
-The generated eSDK installer will be located in `build/tmp/deploy/sdk/`.
 
 ### Documentation
 - [KAS] https://kas.readthedocs.io/en/latest/
