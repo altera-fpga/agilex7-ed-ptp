@@ -14,7 +14,7 @@ The Agilex™ 7 IEEE 1588 PTP Multi-Channel QoS System Example Design demonstrat
 - **Development Kit**: [Agilex 7 FPGA I-Series Transceiver-SoC Development Kit 4xF-Tile DK-SI-AGI027FD](https://www.altera.com/products/devkit/po-3248/agilex-7-fpga-i-series-transceiver-soc-development-kit-4x-f-tile)
 - **Device Part**: AGIB027R31B1E1V
 - **Category**: HPS, Ethernet
-- **URL**: https://github.com/altera-fpga/agilex7-ed-ptp
+- **URL**: [https://github.com/altera-fpga/agilex7-ed-ptp](https://github.com/altera-fpga/agilex7-ed-ptp/tree/rel/26.3)
 - **Design Package**: dk-si-agi027fd-oobe-ptp.zip
 
 ## Documentations
