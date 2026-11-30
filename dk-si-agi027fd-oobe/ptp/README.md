@@ -140,9 +140,11 @@ run:
 make install-sw PTP_DESIGN=100G
 ```
 
-This creates `install/binaries/software/yocto_linux_sd/sdimage.tar.gz` and
-runs `sd-postprocess` to generate and stage the selected design's JIC/RBF
-files. Use `PTP_DESIGN=100G` for the 100G non-ANLT design.
+This creates `sdimage.tar.gz` in both
+`software/yocto_linux/build/tmp/deploy/images/agilex7/` and
+`install/binaries/software/yocto_linux_sd/`, and runs `sd-postprocess` to
+generate and stage the selected design's JIC/RBF files. Use `PTP_DESIGN=100G`
+for the 100G non-ANLT design.
 
 ### Generate the SD/QSPI JIC and RBF artifacts
 
@@ -160,7 +162,8 @@ design-independent. The FSBL-inserted SOF is in `output_files/`; the JIC/RBF fil
 `install/binaries/software/yocto_linux_sd/`. The matching WIC image,
 `kernel_sed.itb`, and `u-boot-spl-dtb.hex` are available under
 `software/yocto_linux/build/tmp/deploy/images/agilex7/`; the software build also
-packages the WIC as `install/binaries/software/yocto_linux_sd/sdimage.tar.gz`.
+packages the WIC as `sdimage.tar.gz` in that directory and in
+`install/binaries/software/yocto_linux_sd/`.
 
 ## Software
 

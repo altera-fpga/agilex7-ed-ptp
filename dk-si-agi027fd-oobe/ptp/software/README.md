@@ -111,8 +111,9 @@ After a successful build, images and boot components are in
 | `u-boot.itb` | U-Boot proper |
 | `kernel_sed.itb` | Linux FIT image with the selected device tree and FPGA RBF |
 
-The SD build also packages the WIC image as
-`install/binaries/software/yocto_linux_sd/sdimage.tar.gz`.
+The SD build also packages the WIC image as `sdimage.tar.gz` in
+`yocto_linux/build/tmp/deploy/images/agilex7/` and
+`install/binaries/software/yocto_linux_sd/`.
 
 For the detailed Yocto configuration, host dependencies, design-to-RBF mapping,
 QSPI image generation, and additional build options, see
