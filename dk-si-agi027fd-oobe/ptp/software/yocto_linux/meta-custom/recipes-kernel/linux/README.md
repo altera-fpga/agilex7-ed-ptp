@@ -43,7 +43,7 @@ For this design, the bbappend uses the public Ethernet SED branch (see `linux-so
 ```
 $ git clone https://github.com/altera-fpga/linux-socfpga.git
 $ cd linux-socfpga
-$ git checkout socfpga-6.18.37-lts-ethernet-sed
+$ git checkout SED-Agilex7-ALL-Q26.3-Rel-1.1
 ```
 
 Do your source code changes.
@@ -73,11 +73,11 @@ $ bitbake -c build linux-socfpga-lts
 ## List of Linux binaries
 ```
 build/tmp/deploy/images/agilex7/Image
-build/tmp/deploy/images/agilex7/kernel_fm87.itb
+build/tmp/deploy/images/agilex7/kernel_sed.itb
 build/tmp/deploy/images/agilex7/kernel_sed.itb
 build/tmp/deploy/images/agilex7/socfpga_agilex_socdk.dtb
 build/tmp/deploy/images/agilex7/socfpga_fm87_ftile_*_mcq_ptp*.dtb
 
 build/tmp/work/agilex7-poky-linux/linux-socfpga-lts/<Linux version>/deploy-linux-socfpga-lts/Image
-build/tmp/work/agilex7-poky-linux/linux-socfpga-lts/<Linux version>/deploy-linux-socfpga-lts/kernel_fm87.itb
+build/tmp/work/agilex7-poky-linux/linux-socfpga-lts/<Linux version>/deploy-linux-socfpga-lts/kernel_sed.itb
 ```

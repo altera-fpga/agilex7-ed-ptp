@@ -58,7 +58,7 @@ Building the design is easy with the scripts provided in the repo. Clone the rep
 ```bash
 git clone https://github.com/altera-fpga/agilex7-ed-ptp.git
 cd agilex7-ed-ptp
-git checkout <Release Tag>
+git checkout SED-Agilex7-ALL-Q26.3-Rel-1.1
 ```
 
 Follow the links below to compile, build, and test the design solution.

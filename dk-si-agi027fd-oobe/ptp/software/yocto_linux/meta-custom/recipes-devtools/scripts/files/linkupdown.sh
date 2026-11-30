@@ -21,12 +21,16 @@ do
 	sleep 3
 	if [ "$DEVKIT" == 1 ]; then
 		ip addr add 192.168.121.1 dev eth1
+		sleep 1
 		ip route add 192.168.121.0/24 dev eth1 src 192.168.121.1
-		ping -I eth1 192.168.121.2 -i 0.0001 -c 400000 -q &
+		sleep 1
+		ping -I eth1 192.168.121.2 -i 0.0001 -c 40000 -q &
 	elif [ "$DEVKIT" == 2 ]; then
 		ip addr add 192.168.121.2 dev eth1
+		sleep 1
 		ip route add 192.168.121.0/24 dev eth1 src 192.168.121.2
-		ping -I eth1 192.168.121.1 -i 0.0001 -c 400000 -q &
+		sleep 1
+		ping -I eth1 192.168.121.1 -i 0.0001 -c 40000 -q &
 	fi
 
 	packetgenerator --device /dev/uio1 --traffic 0
@@ -38,15 +42,18 @@ do
 	sleep 2
 	if [ "$DEVKIT" == 1 ]; then
 		ip addr add 192.168.122.1 dev eth2
+		sleep 1
 		ip route add 192.168.122.0/24 dev eth2 src 192.168.122.1
-		ping -I eth2 192.168.122.2 -i 0.0001 -c 400000 -q &
+		sleep 1
+		ping -I eth2 192.168.122.2 -i 0.0001 -c 40000 -q &
 	elif [ "$DEVKIT" == 2 ]; then
 		ip addr add 192.168.122.2 dev eth2
+		sleep 1
 		ip route add 192.168.122.0/24 dev eth2 src 192.168.122.2
-		ping -I eth2 192.168.122.1 -i 0.0001 -c 400000 -q &
+		sleep 1
+		ping -I eth2 192.168.122.1 -i 0.0001 -c 40000 -q &
 	fi
-	sleep 5
-	sleep 100
+	sleep 25
 	packetgenerator --device /dev/uio0 --dump
 	packetgenerator --device /dev/uio1 --dump
 done

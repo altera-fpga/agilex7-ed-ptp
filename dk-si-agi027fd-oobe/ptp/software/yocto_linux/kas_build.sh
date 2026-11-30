@@ -108,7 +108,9 @@ if [ "$BOOT_SOURCE" = "sd" ] || [ "$BOOT_SOURCE" = "emmc" ]; then
     SDIMAGE_DIR="$INSTALL_ROOT_BINARIES/software/yocto_linux_sd"
     mkdir -p "$SDIMAGE_DIR"
     tar -chzf "$SDIMAGE_DIR/sdimage.tar.gz" -C "$YOCTO_IMAGE_DIR" "$(basename "$YOCTO_SD_WIC")"
+    cp "$SDIMAGE_DIR/sdimage.tar.gz" "$YOCTO_IMAGE_DIR/sdimage.tar.gz"
     echo "Created $SDIMAGE_DIR/sdimage.tar.gz"
+    echo "Created $YOCTO_IMAGE_DIR/sdimage.tar.gz"
 fi
 
 echo "Build completed successfully."

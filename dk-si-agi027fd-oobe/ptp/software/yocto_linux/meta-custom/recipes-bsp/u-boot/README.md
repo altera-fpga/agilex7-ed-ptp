@@ -60,7 +60,7 @@ For this design, `kas/bsp.yml` pins branch `socfpga_v2026.07`. Example:
 ```
 $ git clone https://github.com/altera-fpga/u-boot-socfpga.git
 $ cd u-boot-socfpga
-$ git checkout socfpga_v2026.07
+$ git checkout QPDS26.3_REL_BASELINE_PR
 ```
 Do your source code changes.
 
