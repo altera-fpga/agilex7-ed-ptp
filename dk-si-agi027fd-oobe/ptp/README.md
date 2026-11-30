@@ -77,7 +77,7 @@ make dk-si-agi027fd-oobe-baseline-ptp-build PTP_DESIGN=100G
 ```
 
 This calls `synth/Makefile` (`make -C synth all PTP_DESIGN=...`), keeps the revision SOF under
-`output_files/baseline.sof`, and also emits design-named SOF and core RBF files in `output_files/`
+`output_files/`, and also emits design-named SOF and core RBF files in `output_files/`
 for the software build.
 
 **Software build only** also builds the selected hardware design if needed, generates and stages its matching core RBF, then runs Yocto:
