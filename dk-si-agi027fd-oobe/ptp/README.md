@@ -121,6 +121,29 @@ quartus_pfg -c -o hps=on \
 
 Or use the revision-named SOF produced by the top-level Makefile under `output_files/`.
 
+### Build and package the SD image
+
+If the Yocto SD image has not been built yet, run:
+
+```bash
+make software-yocto_linux_sd-build-sw PTP_DESIGN=100G
+```
+
+This builds the Yocto SD WIC image under
+`software/yocto_linux/build/tmp/deploy/images/agilex7/`; it does not create
+`sdimage.tar.gz` or the JIC/RBF programming files.
+
+To package the built WIC and install the software artifacts under `install/`,
+run:
+
+```bash
+make install-sw PTP_DESIGN=100G
+```
+
+This creates `install/binaries/software/yocto_linux_sd/sdimage.tar.gz` and
+runs `sd-postprocess` to generate and stage the selected design's JIC/RBF
+files. Use `PTP_DESIGN=100G` for the 100G non-ANLT design.
+
 ### Generate the SD/QSPI JIC and RBF artifacts
 
 After the SD software build completes, generate the JIC and HPS/core RBF files for the selected design with:
