@@ -11,3 +11,4 @@ rm -rf meta-clang
 rm -rf build
 rm -rf poky
 rm -f .gitconfig
+rm -rf ../../install

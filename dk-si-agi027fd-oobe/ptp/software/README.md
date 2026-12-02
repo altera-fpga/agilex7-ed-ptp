@@ -109,11 +109,12 @@ After a successful build, images and boot components are in
 | `gsrd-console-image-agilex7.rootfs.wic` | SD card image |
 | `u-boot-spl-dtb.hex` | U-Boot SPL / FSBL in hex format for `quartus_pfg` |
 | `u-boot.itb` | U-Boot proper |
-| `kernel_fm87.itb` | Linux FIT image with the selected device tree and FPGA RBF |
+| `kernel_sed.itb` | Linux FIT image with the selected device tree and FPGA RBF |
 
-The SD build also packages the WIC image as
-`install/binaries/software/yocto_linux_sd/sdimage.tar.gz`.
+The SD build also packages the WIC image as `sdimage.tar.gz` in
+`yocto_linux/build/tmp/deploy/images/agilex7/` and
+`install/binaries/software/yocto_linux_sd/`.
 
 For the detailed Yocto configuration, host dependencies, design-to-RBF mapping,
 QSPI image generation, and additional build options, see
-[`yocto_linux/README.md`](yocto_linux/README.md).
+[`Yocto build README.md`](yocto_linux/README.md).
