@@ -11,20 +11,20 @@ The Agilex™ 7 IEEE 1588 PTP Multi-Channel QoS System Example Design demonstrat
 - **Family**: Agilex 7
 - **Quartus Version**: 26.3
 - **Patch Number**: Unknown
-- **Development Kit**: [Agilex 7 FPGA I-Series Transceiver-SoC Development Kit 4xF-Tile DK-SI-AGI027FD](https://www.altera.com/products/devkit/po-3248/agilex-7-fpga-i-series-transceiver-soc-development-kit-4x-f-tile)
+- **Development Kit**: Agilex 7 FPGA I-Series Transceiver-SoC Development Kit 4xF-Tile DK-SI-AGI027FD
 - **Device Part**: AGIB027R31B1E1V
 - **Category**: HPS, Ethernet
-- **URL**: [https://github.com/altera-fpga/agilex7-ed-ptp](https://github.com/altera-fpga/agilex7-ed-ptp/tree/rel/26.3)
+- **URL**: https://github.com/altera-fpga/agilex7-ed-ptp
 - **Design Package**: dk-si-agi027fd-oobe-ptp.zip
 
 ## Documentations
 
-- **Title**: Design and Build Readme  
-  **URL**: [README.md](./README.md)
-- **Title**: Hardware Build (synth)  
-  **URL**: [README.md](./synth/README.md)
-- **Title**: Software / Yocto Build Readme  
-  **URL**: [README.md](./software/yocto_linux/README.md)
+- **Title**: Design and Build Readme
+**URL**: https://github.com/altera-fpga/agilex7-ed-ptp/blob/rel/26.3/dk-si-agi027fd-oobe/ptp/README.md
+- **Title**: Hardware Build (synth)
+**URL**: https://github.com/altera-fpga/agilex7-ed-ptp/blob/rel/26.3/dk-si-agi027fd-oobe/ptp/synth/README.md
+- **Title**: Software / Yocto Build Readme
+**URL**: https://github.com/altera-fpga/agilex7-ed-ptp/blob/rel/26.3/dk-si-agi027fd-oobe/ptp/software/yocto_linux/README.md
 
 ## Dependency
 

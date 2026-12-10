@@ -23,7 +23,7 @@ The system's primary components include:
   - Linux Drivers
   - User Space Applications
 
-![Agilex™ 7 IEEE 1588 PTP Multi-Channel QoS System Example Design block diagram](doc/mcqos_high_level_architecture.png)
+![Agilex™ 7 IEEE 1588 PTP Multi-Channel QoS System Example Design block diagram](https://github.com/altera-fpga/agilex7-ed-ptp/blob/rel/26.3/doc/mcqos_high_level_architecture.png)
 
 Important features of the design include:
 
